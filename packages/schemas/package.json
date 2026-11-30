@@ -1,0 +1,23 @@
+{
+  "name": "@crewline/schemas",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared TypeBox schemas, permission strings and contracts; also env parsing for app config.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "@crewline/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.52"
+  }
+}

@@ -1,0 +1,6 @@
+# LF everywhere (Prettier expects it; hook scripts run under bash on Linux and Git Bash).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary

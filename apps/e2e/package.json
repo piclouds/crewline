@@ -1,0 +1,16 @@
+{
+  "name": "@crewline/e2e",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Playwright end-to-end suite. `pnpm --filter @crewline/e2e test -- @tag` runs one tag.",
+  "type": "module",
+  "scripts": {
+    "test": "node run-playwright.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@crewline/api": "workspace:*",
+    "@playwright/test": "^1.65.1"
+  }
+}

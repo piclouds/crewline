@@ -1,0 +1,31 @@
+{
+  "name": "@crewline/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "React SPA: Studio, inbox, chat and dashboards.",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@crewline/schemas": "workspace:*",
+    "@sinclair/typebox": "^0.34.52",
+    "i18next": "^27.2.10",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.3"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "vite": "^8.4.0"
+  }
+}

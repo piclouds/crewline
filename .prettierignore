@@ -1,0 +1,13 @@
+pnpm-lock.yaml
+**/dist
+**/build
+**/coverage
+**/.turbo
+**/playwright-report
+**/test-results
+**/migrations/meta
+# Hand-curated docs: formatting changes would churn them
+SPEC.md
+CLAUDE.md
+docs/
+.claude/

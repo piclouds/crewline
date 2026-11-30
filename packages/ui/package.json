@@ -1,0 +1,20 @@
+{
+  "name": "@crewline/ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Crewline-themed shadcn/ui components.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "@crewline/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  }
+}

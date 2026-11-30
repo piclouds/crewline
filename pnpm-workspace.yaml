@@ -1,0 +1,6 @@
+packages:
+  - apps/*
+  - packages/*
+  - packages/connectors/*
+allowBuilds:
+  '@swc/core': true

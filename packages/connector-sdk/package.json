@@ -1,0 +1,20 @@
+{
+  "name": "@crewline/connector-sdk",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Connector SDK: manifest types and runtime contract for packages/connectors/*.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "@crewline/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  }
+}

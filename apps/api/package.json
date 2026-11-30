@@ -1,0 +1,31 @@
+{
+  "name": "@crewline/api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "NestJS REST + WebSockets API.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json && concurrently -k -n tsc,api \"tsc -p tsconfig.build.json -w --preserveWatchOutput\" \"node --watch --env-file-if-exists=../../.env.example --env-file-if-exists=../../.env dist/main.js\"",
+    "start": "node --env-file-if-exists=../../.env dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@crewline/schemas": "workspace:*",
+    "@nestjs/common": "^12.6.3",
+    "@nestjs/core": "^12.6.3",
+    "@nestjs/platform-express": "^12.6.3",
+    "@sinclair/typebox": "^0.34.52",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.16.22",
+    "@types/supertest": "^7.2.1",
+    "concurrently": "^10.0.7",
+    "supertest": "^7.3.2",
+    "unplugin-swc": "^2.0.0"
+  }
+}
