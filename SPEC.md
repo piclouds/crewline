@@ -191,7 +191,7 @@ Verify commands assume `pnpm infra:up` is running. `--output-logs=errors-only` k
 - [x] Root `vitest.config.ts` with `projects` so `pnpm exec vitest run <file>` works from root (A4)
 - [x] ESLint flat config + Prettier at root; `.nvmrc` + `engines` (Node 22 LTS, assumed)
 - [ ] `docker-compose.yml`: pgvector/pgvector:pg17, MinIO, Mailpit; `pnpm infra:up` = `docker compose up -d --wait` (A5)
-- [ ] apps/api boots with `GET /healthz`; apps/worker boots and connects to pg-boss; apps/web Vite + React shell with i18n wired (R55)
+- [x] apps/api boots with `GET /healthz`; apps/worker boots and connects to pg-boss; apps/web Vite + React shell with i18n wired (R55)
 - [x] Config validated at boot (fail fast); `.env.example` lists every variable
 - [ ] GitHub Actions CI: install, build, typecheck, lint, test with Postgres service
 - Accept: fresh clone + commands in CLAUDE.md work unchanged; CI green.  ·  Verify: `pnpm install && pnpm infra:up && pnpm turbo build typecheck lint test --output-logs=errors-only`
@@ -429,3 +429,4 @@ Technical (resolve with `/spike` or a recommendation, then log in §10):
 - 2026-11-30 A18: API serves `/v1/*`; `/healthz` sits outside the prefix — why: interfaces in §6 are versioned; probes are not. M2 must mark `/healthz` as an explicit public route so the permission test does not fail on it.
 - 2026-11-30 A19: `@crewline/e2e` `test` runs Playwright through `run-playwright.mjs`, which maps `@tag` args to `--grep`; its Playwright webServer runs `turbo build --filter=@crewline/api` then boots the API on :3100, so the direct command works on a fresh clone; api/worker `dev` scripts load `.env.example` then `.env` so `pnpm dev` works without a `.env` (production `start` reads only `.env`/environment) — why: `pnpm --filter @crewline/e2e test -- @phase1` (CLAUDE.md) passes a positional arg, which Playwright would treat as a file filter.
 - 2026-11-30 Node: `.nvmrc` = 22, `engines.node` ≥ 22.12 (pg-boss 12 and Vitest 5 minimum); Node 24 also works.
+- 2026-11-30 Dev DB: tests read `TEST_DATABASE_URL` from the shell or the root `.env` (only that key; `vitest.shared.ts`), and `.env` is a turbo global dependency — why: no Docker on the Windows dev box yet; a native Postgres with the compose role/databases stands in, and switching back is stop-service + `pnpm infra:up`. Podman on Fedora later. `.gitattributes` pins LF (Windows `core.autocrlf`).
