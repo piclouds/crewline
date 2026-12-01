@@ -193,7 +193,7 @@ Verify commands assume `pnpm infra:up` is running. `--output-logs=errors-only` k
 - [ ] `docker-compose.yml`: pgvector/pgvector:pg17, MinIO, Mailpit; `pnpm infra:up` = `docker compose up -d --wait` (A5)
 - [x] apps/api boots with `GET /healthz`; apps/worker boots and connects to pg-boss; apps/web Vite + React shell with i18n wired (R55)
 - [x] Config validated at boot (fail fast); `.env.example` lists every variable
-- [ ] GitHub Actions CI: install, build, typecheck, lint, test with Postgres service
+- [x] GitHub Actions CI: install, build, typecheck, lint, test with Postgres service
 - Accept: fresh clone + commands in CLAUDE.md work unchanged; CI green.  ·  Verify: `pnpm install && pnpm infra:up && pnpm turbo build typecheck lint test --output-logs=errors-only`
 
 ### M1 — Data layer, tenancy & auth
