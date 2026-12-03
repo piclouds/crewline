@@ -9,12 +9,29 @@
       "@crewline/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./testing": {
+      "@crewline/source": "./src/testing/index.ts",
+      "types": "./dist/testing/index.d.ts",
+      "default": "./dist/testing/index.js"
     }
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "pnpm exec turbo run build --filter=@crewline/db --output-logs=errors-only && node --env-file-if-exists=../../.env.example --env-file-if-exists=../../.env dist/cli/migrate.js"
+  },
+  "dependencies": {
+    "@crewline/schemas": "workspace:*",
+    "@sinclair/typebox": "^0.34.52",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11"
   }
 }

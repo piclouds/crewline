@@ -1,2 +1,4 @@
-/** Drizzle schema, migrations and tenantDb scoped data access (the only package that touches SQL). Implementation lands in a later milestone (see SPEC.md §8). */
-export const packageName = '@crewline/db';
+/** Drizzle schema, migrations and tenantDb scoped data access (the only package that touches SQL). */
+export { createDb, type Database, type DbHandle } from './client.js';
+export { MIGRATIONS_FOLDER, runMigrations } from './migrate.js';
+export * as schema from './schema/index.js';

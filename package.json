@@ -15,7 +15,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "infra:up": "docker compose up -d --wait",
-    "infra:down": "docker compose down"
+    "infra:down": "docker compose down",
+    "db:generate": "pnpm --filter @crewline/db db:generate",
+    "db:migrate": "pnpm --filter @crewline/db db:migrate"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

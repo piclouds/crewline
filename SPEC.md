@@ -197,7 +197,7 @@ Verify commands assume `pnpm infra:up` is running. `--output-logs=errors-only` k
 - Accept: fresh clone + commands in CLAUDE.md work unchanged; CI green.  ·  Verify: `pnpm install && pnpm infra:up && pnpm turbo build typecheck lint test --output-logs=errors-only`
 
 ### M1 — Data layer, tenancy & auth
-- [ ] packages/db: Drizzle schema, migration runner, `pnpm db:generate`, `pnpm db:migrate`, test-DB reset helper (A6)
+- [x] packages/db: Drizzle schema, migration runner, `pnpm db:generate`, `pnpm db:migrate`, test-DB reset helper (A6)
 - [ ] Tables: accounts, orgs, org_members, projects, folders, project_members (R1)
 - [ ] `tenantDb(ctx)` scoped data access; tenant tables unreachable without a scope (R3)
 - [ ] Auth: email + password (argon2id), email verification, sessions in Postgres, invites, org switcher (assumed, see §9)
@@ -431,3 +431,5 @@ Technical (resolve with `/spike` or a recommendation, then log in §10):
 - 2026-11-30 Node: `.nvmrc` = 22, `engines.node` ≥ 22.12 (pg-boss 12 and Vitest 5 minimum); Node 24 also works.
 - 2026-11-30 Dev DB: tests read `TEST_DATABASE_URL` from the shell or the root `.env` (only that key; `vitest.shared.ts`), and `.env` is a turbo global dependency — why: no Docker on the Windows dev box yet; a native Postgres with the compose role/databases stands in, and switching back is stop-service + `pnpm infra:up`. Podman on Fedora later. `.gitattributes` pins LF (Windows `core.autocrlf`).
 - 2026-12-02 M0/pgvector: the `infra:up` bullet stays open and M1 starts on native Postgres; `CREATE EXTENSION vector` moves from the first migration to the M5 migration that adds the first `vector` column — why: the Windows dev box can't run WSL2/Podman yet (virtualization not available) and native Postgres has no pgvector; nothing in M1–M4 needs vectors, and CI already runs the pgvector image. Close the bullet once Podman works (BIOS VT-x + restart) or on the Fedora server.
+- 2026-12-02 A20: Test DBs: global setup migrates the `crewline_test` template once (advisory-locked); each test file gets its own copy via `CREATE DATABASE … TEMPLATE` from `@crewline/db/testing` and drops it after; copies older than 1 h are swept — why: Vitest runs files in parallel, so truncating one shared DB per file would race; template copies are fast and fully isolated. Needs CREATEDB on the test role (compose/CI superuser; native `crewline` role has it).
+- 2026-12-02 A21: Ids default to a `uuidv7()` SQL function (migration 0000) — why: Postgres 17 has no built-in one; raw SQL and triggers get v7 ids too; on Postgres 18 the built-in `pg_catalog.uuidv7()` takes precedence. `pnpm db:migrate` uses our runner (drizzle migrator under a Postgres advisory lock) rather than `drizzle-kit migrate`, so tests and deploys share one code path.

@@ -4,3 +4,4 @@ packages:
   - packages/connectors/*
 allowBuilds:
   '@swc/core': true
+  esbuild: false
