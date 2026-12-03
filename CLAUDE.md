@@ -57,7 +57,7 @@ explains, ask instead of guessing.
 - `pnpm infra:up` must be running for DB/integration tests; tests use database `crewline_test` and reset it per file.
 - Turbo caches test results: a cache hit means the package didn't change. Use `--force` only when debugging the cache.
 - NestJS needs decorator metadata: Vitest uses `unplugin-swc` in api/worker; esbuild alone breaks DI.
-- pgvector needs `CREATE EXTENSION vector` in the first migration; the test DB gets it from migrations, not from compose.
+- pgvector: `CREATE EXTENSION vector` goes in the M5 migration that adds the first `vector` column, not earlier (SPEC §10, 2026-12-02); the test DB gets it from migrations, not from compose.
 - Run state is persisted per step: engine code must be resumable from any persisted step (no in-memory-only state between steps).
 - The Studio canvas library is undecided until M13. If bpmn-js wins, its watermark must stay visible (licence).
 - Mailpit UI at :8025 shows approval emails locally; MinIO console at :9001.
